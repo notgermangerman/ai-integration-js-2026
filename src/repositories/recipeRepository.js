@@ -9,6 +9,14 @@ export async function getIngredients(dishTitle) {
     const filepath = path.join(import.meta.dirname, "../../database/recipes.json");
     const content = await readFile(filepath, "utf-8");
 
-    // TODO: Преобразовать текст в объект и найти список ингредиентов для
-    // заданного блюда. Есть ли такого блюда нет, то вывести пустой список ингредиентов
+    try {
+        const recipes = JSON.parse(content);
+
+        for (let recipe of recipes) {
+            console.log(recipe);
+        }
+
+    } catch (error) {
+        console.error("Ошибка при парсинге");
+    }
 }
